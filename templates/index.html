@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Idade, Signo e Histórico</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background: #eef2f3; padding: 50px; }
+        .card { background: white; padding: 30px; border-radius: 15px; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.1); min-width: 350px; }
+        h1 { color: #333; }
+        input[type="date"] { padding: 10px; border-radius: 5px; border: 1px solid #ddd; margin-bottom: 10px; width: 80%; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #0056b3; }
+        .resultado { margin-top: 20px; padding: 15px; background: #d4edda; border-radius: 10px; border: 1px solid #c3e6cb; }
+        .signo { color: #8e44ad; font-weight: bold; font-size: 1.2em; }
+        hr { margin: 30px 0; border: 0; border-top: 1px solid #eee; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9em; }
+        th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: center; }
+        th { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Calculadora Web</h1>
+        
+        <form method="POST">
+            <label>Quando você nasceu?</label><br><br>
+            <input type="date" name="nascimento" required><br>
+            <button type="submit">Calcular e Salvar</button>
+        </form>
+
+        {% if resultado %}
+            <div class="resultado">
+                <p>Você tem <strong>{{ resultado.anos }} anos</strong></p>
+                <p>Seu signo é <span class="signo">{{ resultado.signo }}</span> 🌌</p>
+            </div>
+        {% endif %}
+
+        <hr>
+
+        <h3>Histórico (Salvo no SQLite)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Data Nasc.</th>
+                    <th>Idade</th>
+                    <th>Signo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in historico %}
+                <tr>
+                    <td>{{ item[0] }}</td>
+                    <td>{{ item[1] }}</td>
+                    <td>{{ item[2] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
